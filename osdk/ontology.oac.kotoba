@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-854
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.vocationaleducationcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-854")
+  (:iri-base "https://itonami.cloud/ns/vocational-education-coordination#")
+
+  (class :vocational-education-coordination/EnrollmentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:vocational-education-coordination/DomainGovernedArtifact])
+    (:primary-key :vocational-education-coordination/entityId)
+    (:required [:vocational-education-coordination/entityId :vocational-education-coordination/learnerIdentityRef :vocational-education-coordination/courseOfferingRef :vocational-education-coordination/enrollmentStatus :vocational-education-coordination/enrolledAt :vocational-education-coordination/verified])
+    (:invariant "Every operation must pass all three governor checks: (1) enrollee identity re-derived from store, (2) effect is :propose, (3) no scope exclu")
+    (:meaning "Hard compliance gate that validates operations before execution"))
+
+  (class :vocational-education-coordination/CourseOffering
+    (:extends [:kotoba/Resource])
+    (:implements [:vocational-education-coordination/DomainGovernedArtifact])
+    (:primary-key :vocational-education-coordination/entityId)
+    (:required [:vocational-education-coordination/entityId :vocational-education-coordination/offeringCode :vocational-education-coordination/sessionTitle :vocational-education-coordination/scheduledStart :vocational-education-coordination/scheduledEnd :vocational-education-coordination/maxCapacity :vocational-education-coordination/currentEnrollmentCount])
+    (:invariant "The advisor always emits :propose effects and never directly mutates state; all mutations are gated through the governor.")
+    (:meaning "LLM/reasoning layer that proposes administrative operations"))
+
+  (class :vocational-education-coordination/FacilityBooking
+    (:extends [:kotoba/Resource])
+    (:implements [:vocational-education-coordination/DomainGovernedArtifact])
+    (:primary-key :vocational-education-coordination/entityId)
+    (:required [:vocational-education-coordination/entityId :vocational-education-coordination/facilityName :vocational-education-coordination/bookingStart :vocational-education-coordination/bookingEnd :vocational-education-coordination/courseOfferingRef :vocational-education-coordination/confirmed])
+    (:invariant "Operations transition through defined phases (proposed → approved → executed) and cannot skip phases or reverse without explicit action.")
+    (:meaning "Tracks the lifecycle phase of a coordination operation"))
+
+  (class :vocational-education-coordination/SupplyLogisticsItem
+    (:extends [:kotoba/Resource])
+    (:implements [:vocational-education-coordination/DomainGovernedArtifact])
+    (:primary-key :vocational-education-coordination/entityId)
+    (:required [:vocational-education-coordination/entityId :vocational-education-coordination/itemName :vocational-education-coordination/quantity :vocational-education-coordination/unitCost :vocational-education-coordination/reorderThreshold :vocational-education-coordination/lastRestockedAt])
+    (:invariant "All identity and enrollment verifications are re-derived from the store at governor check time; cached or self-reported values are rejected.")
+    (:meaning "Ensures state is re-derived from the authoritative store, never self-reported"))
+
+  (class :vocational-education-coordination/InstructorShiftProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:vocational-education-coordination/DomainGovernedArtifact])
+    (:primary-key :vocational-education-coordination/entityId)
+    (:required [:vocational-education-coordination/entityId :vocational-education-coordination/instructorRef :vocational-education-coordination/proposedShiftStart :vocational-education-coordination/proposedShiftEnd :vocational-education-coordination/courseOfferingRef :vocational-education-coordination/proposalState])
+    (:invariant "Operations touching course content, curriculum, instructor competency/certification, learner assessment, or disciplinary decisions are uncon")
+    (:meaning "Blocks operations that fall outside administrative coordination scope"))
+
+  (class :vocational-education-coordination/SafetyConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:vocational-education-coordination/DomainGovernedArtifact])
+    (:primary-key :vocational-education-coordination/entityId)
+    (:required [:vocational-education-coordination/entityId :vocational-education-coordination/concernDescription :vocational-education-coordination/severityLevel :vocational-education-coordination/flaggedAt :vocational-education-coordination/relatedCourseOfferingRef :vocational-education-coordination/resolved])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An administrative flag raised when a safety concern is identified during coordination operations, routed for review."))
+
+  (relation :vocational-education-coordination/enrollmentForCourseOffering
+    (:from :vocational-education-coordination/EnrollmentRecord)
+    (:to :vocational-education-coordination/CourseOffering)
+    (:foreign-key :vocational-education-coordination/entityId))
+
+  (relation :vocational-education-coordination/facilityBookingForCourseOffering
+    (:from :vocational-education-coordination/FacilityBooking)
+    (:to :vocational-education-coordination/CourseOffering)
+    (:foreign-key :vocational-education-coordination/entityId))
+
+  (relation :vocational-education-coordination/instructorShiftForCourseOffering
+    (:from :vocational-education-coordination/InstructorShiftProposal)
+    (:to :vocational-education-coordination/CourseOffering)
+    (:foreign-key :vocational-education-coordination/entityId))
+
+  (relation :vocational-education-coordination/safetyConcernForCourseOffering
+    (:from :vocational-education-coordination/SafetyConcernFlag)
+    (:to :vocational-education-coordination/CourseOffering)
+    (:foreign-key :vocational-education-coordination/entityId))
+
+  (relation :vocational-education-coordination/supplyItemForFacilityBooking
+    (:from :vocational-education-coordination/SupplyLogisticsItem)
+    (:to :vocational-education-coordination/FacilityBooking)
+    (:foreign-key :vocational-education-coordination/entityId))
+
+  (action :vocational-education-coordination/confirm-enrollment
+    (:target :vocational-education-coordination/EnrollmentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Confirms a pending enrollment after governor verification of the learner identity from the store."))
+
+  (action :vocational-education-coordination/approve-instructor-shift
+    (:target :vocational-education-coordination/InstructorShiftProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a proposed instructor shift assignment after passing all three governor checks."))
+
+  (action :vocational-education-coordination/flag-safety-concern
+    (:target :vocational-education-coordination/SafetyConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new safety concern flag linked to a course offering for administrative review."))
+
+  (action :vocational-education-coordination/restock-supply-item
+    (:target :vocational-education-coordination/SupplyLogisticsItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the stock quantity and restock timestamp for a supply logistics item."))
+
+  (action :vocational-education-coordination/confirm-facility-booking
+    (:target :vocational-education-coordination/FacilityBooking)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Confirms a facility booking reservation for a course offering or administrative event."))
+
+)
