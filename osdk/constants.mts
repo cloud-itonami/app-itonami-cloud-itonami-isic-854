@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-854" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-854-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.vocationaleducationcoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic854" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic854" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Vocational Education Administrative Coordination" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for administrative coordination of adult vocational and continuing education providers (ISIC Rev.4 class 854), covering enrollment scheduling, facility booking, supply logistics, instructor s" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/vocational-education-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-854 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-854: cloud-itonami-isic-854" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic854ToRepositoryAnchor",
+    "fromObject": "Isic854SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic854ToCanonicalParent",
+    "fromObject": "Isic854SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-854-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "EnrollmentRecord": "entityId",
-  "CourseOffering": "entityId",
-  "FacilityBooking": "entityId",
-  "SupplyLogisticsItem": "entityId",
-  "InstructorShiftProposal": "entityId",
-  "SafetyConcernFlag": "entityId"
+  "Isic854SchemeEntry": "schemeEntryId",
+  "Isic854ConceptNode": "conceptNodeId",
+  "Isic854CrosswalkEdge": "crosswalkEdgeId",
+  "Isic854Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "confirm-enrollment": {
-    "objectType": "EnrollmentRecord",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic854SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "approve-instructor-shift": {
-    "objectType": "InstructorShiftProposal",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic854ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "flag-safety-concern": {
-    "objectType": "SafetyConcernFlag",
-    "primaryKey": "entityId"
-  },
-  "restock-supply-item": {
-    "objectType": "SupplyLogisticsItem",
-    "primaryKey": "entityId"
-  },
-  "confirm-facility-booking": {
-    "objectType": "FacilityBooking",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic854CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
