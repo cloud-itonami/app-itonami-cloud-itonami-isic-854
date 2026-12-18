@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EnrollmentRecord } from './EnrollmentRecord.js';
-import type { FacilityBooking } from './FacilityBooking.js';
-import type { InstructorShiftProposal } from './InstructorShiftProposal.js';
-import type { SafetyConcernFlag } from './SafetyConcernFlag.js';
+import type { Isic854SchemeEntry } from './Isic854SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CourseOffering {
+export namespace Isic854Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentEnrollmentCount'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'maxCapacity'
-    | 'offeringCode'
-    | 'scheduledEnd'
-    | 'scheduledStart'
-    | 'sessionTitle'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly courseOffering: $SingleLinkAccessor<EnrollmentRecord>;
-    readonly courseOfferingRef2: $SingleLinkAccessor<FacilityBooking>;
-    readonly courseOfferingRef3: $SingleLinkAccessor<InstructorShiftProposal>;
-    readonly courseOfferingRef4: $SingleLinkAccessor<SafetyConcernFlag>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic854SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,21 +52,9 @@ export namespace CourseOffering {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentEnrollmentCount'
-     */
-    readonly currentEnrollmentCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,33 +70,39 @@ export namespace CourseOffering {
     /**
      *   property status: active
      *
-     *   display name: 'MaxCapacity'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maxCapacity: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OfferingCode'
+     *   display name: 'ReceiptId'
      */
-    readonly offeringCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'RootCid'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionTitle'
+     *   display name: 'SchemeEntryId'
      */
-    readonly sessionTitle: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -120,38 +115,44 @@ export namespace CourseOffering {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CourseOffering, CourseOffering.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic854Receipt, Isic854Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CourseOffering.Props = keyof CourseOffering.Props,
-  > = $Osdk.Instance<CourseOffering, OPTIONS, K>;
+    K extends keyof Isic854Receipt.Props = keyof Isic854Receipt.Props,
+  > = $Osdk.Instance<Isic854Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CourseOffering.Props = keyof CourseOffering.Props,
+    K extends keyof Isic854Receipt.Props = keyof Isic854Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CourseOffering extends $ObjectTypeDefinition {
+export interface Isic854Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CourseOffering';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic854Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CourseOffering.ObjectSet;
-    props: CourseOffering.Props;
-    linksType: CourseOffering.Links;
-    strictProps: CourseOffering.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CourseOffering';
-    description: 'A scheduled vocational course or skill-training session offered by a provider, used for enrollment and scheduling coordination.';
-    displayName: 'Course Offering';
+    objectSet: Isic854Receipt.ObjectSet;
+    props: Isic854Receipt.Props;
+    linksType: Isic854Receipt.Links;
+    strictProps: Isic854Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic854Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-854.';
+    displayName: 'ISIC-854 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,21 +160,24 @@ export interface CourseOffering extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      courseOffering: $ObjectMetadata.Link<EnrollmentRecord, false>;
-      courseOfferingRef2: $ObjectMetadata.Link<FacilityBooking, false>;
-      courseOfferingRef3: $ObjectMetadata.Link<InstructorShiftProposal, false>;
-      courseOfferingRef4: $ObjectMetadata.Link<SafetyConcernFlag, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic854SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,21 +187,9 @@ export interface CourseOffering extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentEnrollmentCount'
-       */
-      currentEnrollmentCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,33 +205,39 @@ export interface CourseOffering extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaxCapacity'
+       *   display name: 'OntologyVerificationState'
        */
-      maxCapacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OfferingCode'
+       *   display name: 'ReceiptId'
        */
-      offeringCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'RootCid'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionTitle'
+       *   display name: 'SchemeEntryId'
        */
-      sessionTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,22 +250,28 @@ export interface CourseOffering extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CourseOffering';
+    rid: 'ri.Isic854Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CourseOffering = {
+export const Isic854Receipt = {
   type: 'object',
-  apiName: 'CourseOffering',
+  apiName: 'Isic854Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CourseOffering',
+    rid: 'ri.Isic854Receipt',
   },
-} satisfies CourseOffering & { internalDoNotUseMetadata: { rid: string } } as CourseOffering;
+} satisfies Isic854Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic854Receipt;

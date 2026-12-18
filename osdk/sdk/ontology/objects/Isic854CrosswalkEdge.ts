@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CourseOffering } from './CourseOffering.js';
+import type { Isic854ConceptNode } from './Isic854ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InstructorShiftProposal {
+export namespace Isic854CrosswalkEdge {
   export type PropertyKeys =
-    | 'courseOfferingRef'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'instructorRef'
-    | 'proposalState'
-    | 'proposedShiftEnd'
-    | 'proposedShiftStart'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly shiftProposals: CourseOffering.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic854ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CourseOfferingRef'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly courseOfferingRef: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace InstructorShiftProposal {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace InstructorShiftProposal {
     /**
      *   property status: active
      *
-     *   display name: 'InstructorRef'
+     *   display name: 'MappingRelation'
      */
-    readonly instructorRef: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalState'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalState: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedShiftEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposedShiftEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedShiftStart'
+     *   display name: 'TargetConceptCode'
      */
-    readonly proposedShiftStart: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace InstructorShiftProposal {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InstructorShiftProposal, InstructorShiftProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic854CrosswalkEdge, Isic854CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InstructorShiftProposal.Props = keyof InstructorShiftProposal.Props,
-  > = $Osdk.Instance<InstructorShiftProposal, OPTIONS, K>;
+    K extends keyof Isic854CrosswalkEdge.Props = keyof Isic854CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic854CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InstructorShiftProposal.Props = keyof InstructorShiftProposal.Props,
+    K extends keyof Isic854CrosswalkEdge.Props = keyof Isic854CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InstructorShiftProposal extends $ObjectTypeDefinition {
+export interface Isic854CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InstructorShiftProposal';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic854CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InstructorShiftProposal.ObjectSet;
-    props: InstructorShiftProposal.Props;
-    linksType: InstructorShiftProposal.Links;
-    strictProps: InstructorShiftProposal.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'InstructorShiftProposal';
-    description: 'An administrative proposal for an instructor shift assignment, always in :propose state and subject to governor approval.';
-    displayName: 'Instructor Shift Proposal';
+    objectSet: Isic854CrosswalkEdge.ObjectSet;
+    props: Isic854CrosswalkEdge.Props;
+    linksType: Isic854CrosswalkEdge.Links;
+    strictProps: Isic854CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic854CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-854 concepts to external registries.';
+    displayName: 'ISIC-854 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface InstructorShiftProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      shiftProposals: $ObjectMetadata.Link<CourseOffering, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic854ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CourseOfferingRef'
+       *   display name: 'CanonicalTargetId'
        */
-      courseOfferingRef: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface InstructorShiftProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface InstructorShiftProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstructorRef'
+       *   display name: 'MappingRelation'
        */
-      instructorRef: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalState'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalState: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedShiftEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposedShiftEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedShiftStart'
+       *   display name: 'TargetConceptCode'
        */
-      proposedShiftStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface InstructorShiftProposal extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.InstructorShiftProposal';
+    rid: 'ri.Isic854CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InstructorShiftProposal = {
+export const Isic854CrosswalkEdge = {
   type: 'object',
-  apiName: 'InstructorShiftProposal',
+  apiName: 'Isic854CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InstructorShiftProposal',
+    rid: 'ri.Isic854CrosswalkEdge',
   },
-} satisfies InstructorShiftProposal & { internalDoNotUseMetadata: { rid: string } } as InstructorShiftProposal;
+} satisfies Isic854CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic854CrosswalkEdge;
